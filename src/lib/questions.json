@@ -1,0 +1,752 @@
+[
+  {
+    "id": "Q01",
+    "category": "Phishing and Social Engineering",
+    "prompt": "You get an email from \"IT Support\" saying your mailbox is full and you must click a link to verify your login within 1 hour. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Click the link quickly before the mailbox is locked"
+      },
+      {
+        "id": "B",
+        "text": "Reply asking them to confirm they are really IT"
+      },
+      {
+        "id": "C",
+        "text": "Don't click; report the email to IT or security using the official channel"
+      },
+      {
+        "id": "D",
+        "text": "Forward it to colleagues so they can check too"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "Urgency is a classic phishing tactic. Report it through the official channel; forwarding it around spreads the risk."
+  },
+  {
+    "id": "Q02",
+    "category": "Phishing and Social Engineering",
+    "prompt": "What is \"vishing\"?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Phishing carried out through voice calls"
+      },
+      {
+        "id": "B",
+        "text": "Phishing through video ads"
+      },
+      {
+        "id": "C",
+        "text": "A virus that spreads through VPNs"
+      },
+      {
+        "id": "D",
+        "text": "Phishing through shared Google Docs"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Vishing is voice phishing, where a caller pretends to be a bank, vendor or IT staff to extract information."
+  },
+  {
+    "id": "Q03",
+    "category": "Phishing and Social Engineering",
+    "prompt": "A text message claims to be from your delivery company and asks you to pay a small \"redelivery fee\" through a link. This type of attack is called:",
+    "options": [
+      {
+        "id": "A",
+        "text": "Smishing"
+      },
+      {
+        "id": "B",
+        "text": "Spoofing"
+      },
+      {
+        "id": "C",
+        "text": "Pharming"
+      },
+      {
+        "id": "D",
+        "text": "Whaling"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Smishing is phishing by SMS. Never pay or log in through links sent in unexpected texts."
+  },
+  {
+    "id": "Q04",
+    "category": "Phishing and Social Engineering",
+    "prompt": "Your CEO emails you late on a Friday asking you to urgently buy gift cards and send the codes, saying they are in a meeting and can't talk. What is the most likely scenario?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A genuine emergency that needs fast action"
+      },
+      {
+        "id": "B",
+        "text": "A Business Email Compromise (BEC) scam"
+      },
+      {
+        "id": "C",
+        "text": "A routine company procurement process"
+      },
+      {
+        "id": "D",
+        "text": "An automated system notification"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "BEC scams impersonate executives to trick staff into sending money. Verify through a separate, known channel."
+  },
+  {
+    "id": "Q05",
+    "category": "Phishing and Social Engineering",
+    "prompt": "Which of these is the strongest red flag that an email is phishing?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It is addressed to you by name"
+      },
+      {
+        "id": "B",
+        "text": "It contains a company logo"
+      },
+      {
+        "id": "C",
+        "text": "It was sent during working hours"
+      },
+      {
+        "id": "D",
+        "text": "The sender's address is slightly misspelled and it creates urgency"
+      }
+    ],
+    "correctOptionId": "D",
+    "explanation": "Lookalike domains plus pressure to act fast are two common phishing signs. Logos and names are easy to fake."
+  },
+  {
+    "id": "Q06",
+    "category": "Phishing and Social Engineering",
+    "prompt": "A visitor in a delivery uniform follows you through a secure door without scanning a badge. This is called:",
+    "options": [
+      {
+        "id": "A",
+        "text": "Piggybacking or tailgating"
+      },
+      {
+        "id": "B",
+        "text": "Shoulder surfing"
+      },
+      {
+        "id": "C",
+        "text": "Dumpster diving"
+      },
+      {
+        "id": "D",
+        "text": "Baiting"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Tailgating is following an authorised person into a restricted area. Ask to see their badge or direct them to reception."
+  },
+  {
+    "id": "Q07",
+    "category": "Phishing and Social Engineering",
+    "prompt": "You find a USB drive labelled \"Salary Review 2026\" in the car park. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Plug it into your work laptop to find the owner"
+      },
+      {
+        "id": "B",
+        "text": "Plug it into a personal computer instead"
+      },
+      {
+        "id": "C",
+        "text": "Leave it where it is and say nothing"
+      },
+      {
+        "id": "D",
+        "text": "Hand it to IT or security without plugging it in"
+      }
+    ],
+    "correctOptionId": "D",
+    "explanation": "Dropped USB drives are a known baiting attack and can carry malware."
+  },
+  {
+    "id": "Q08",
+    "category": "Phishing and Social Engineering",
+    "prompt": "Someone calls claiming to be from your bank's fraud team and asks for the one-time code just sent to your phone. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Read it out, since they called about fraud"
+      },
+      {
+        "id": "B",
+        "text": "Hang up and call the bank back on its official number"
+      },
+      {
+        "id": "C",
+        "text": "Give only the first 3 digits"
+      },
+      {
+        "id": "D",
+        "text": "Ask them to email the request"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "One-time codes should never be shared, including with people claiming to be from the bank or IT."
+  },
+  {
+    "id": "Q09",
+    "category": "Passwords and Authentication",
+    "prompt": "Which of these is the strongest password approach for work accounts?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A long, unique passphrase for each account, stored in a password manager"
+      },
+      {
+        "id": "B",
+        "text": "One strong password reused everywhere"
+      },
+      {
+        "id": "C",
+        "text": "Your pet's name with a number at the end"
+      },
+      {
+        "id": "D",
+        "text": "A short password with lots of symbols"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Length and uniqueness beat complexity. Reuse is dangerous because one breach exposes every account."
+  },
+  {
+    "id": "Q10",
+    "category": "Passwords and Authentication",
+    "prompt": "What does MFA (multi-factor authentication) add to a login?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A longer password requirement"
+      },
+      {
+        "id": "B",
+        "text": "A second proof of identity beyond the password"
+      },
+      {
+        "id": "C",
+        "text": "Automatic password resets every month"
+      },
+      {
+        "id": "D",
+        "text": "Encryption of your emails"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "MFA requires something you know plus something you have or are, so a stolen password alone is not enough."
+  },
+  {
+    "id": "Q11",
+    "category": "Passwords and Authentication",
+    "prompt": "You get several MFA approval prompts on your phone that you did not trigger. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Approve one so they stop"
+      },
+      {
+        "id": "B",
+        "text": "Ignore them and carry on"
+      },
+      {
+        "id": "C",
+        "text": "Deny them all and report it immediately"
+      },
+      {
+        "id": "D",
+        "text": "Turn off MFA on your account"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "This is an MFA-fatigue attack. Deny the prompts and report it so the password can be reset."
+  },
+  {
+    "id": "Q12",
+    "category": "Passwords and Authentication",
+    "prompt": "Your colleague is on leave and asks you to log in with their credentials to finish a task. What is the correct response?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Agree, since it is a short task"
+      },
+      {
+        "id": "B",
+        "text": "Agree, but only if they change the password afterwards"
+      },
+      {
+        "id": "C",
+        "text": "Decline and ask IT or your manager to grant proper access"
+      },
+      {
+        "id": "D",
+        "text": "Use their login but only for a few minutes"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "Credentials should never be shared. Shared logins destroy accountability and break audit trails."
+  },
+  {
+    "id": "Q13",
+    "category": "Passwords and Authentication",
+    "prompt": "Where is the safest place to store your work passwords?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A sticky note under your keyboard"
+      },
+      {
+        "id": "B",
+        "text": "A note on your phone titled \"Passwords\""
+      },
+      {
+        "id": "C",
+        "text": "An approved password manager"
+      },
+      {
+        "id": "D",
+        "text": "A spreadsheet on your desktop"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "Approved password managers encrypt credentials and generate unique passwords for each account."
+  },
+  {
+    "id": "Q14",
+    "category": "Passwords and Authentication",
+    "prompt": "When should you lock your computer screen?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Only when leaving the building"
+      },
+      {
+        "id": "B",
+        "text": "Every time you step away, even briefly"
+      },
+      {
+        "id": "C",
+        "text": "Only at the end of the day"
+      },
+      {
+        "id": "D",
+        "text": "Only if there are visitors in the office"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "Locking takes a second and stops anyone from using your session while you are away."
+  },
+  {
+    "id": "Q15",
+    "category": "Devices, Networks and Remote Work",
+    "prompt": "You are working from a cafe and need to access company files. What is the safest option?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use the free cafe Wi-Fi without any protection"
+      },
+      {
+        "id": "B",
+        "text": "Connect to the company VPN, or use your phone's hotspot"
+      },
+      {
+        "id": "C",
+        "text": "Use any open network with no password, since it is faster"
+      },
+      {
+        "id": "D",
+        "text": "Disable your firewall so the connection works better"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "Public Wi-Fi can be monitored or spoofed. A VPN encrypts traffic and a hotspot avoids shared networks."
+  },
+  {
+    "id": "Q16",
+    "category": "Devices, Networks and Remote Work",
+    "prompt": "Why should you install software and system updates promptly?",
+    "options": [
+      {
+        "id": "A",
+        "text": "They make your computer look newer"
+      },
+      {
+        "id": "B",
+        "text": "They usually fix known security vulnerabilities"
+      },
+      {
+        "id": "C",
+        "text": "They free up storage space"
+      },
+      {
+        "id": "D",
+        "text": "They are only for new features"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "Many attacks exploit known flaws that updates have already fixed. Delaying leaves a window for attackers."
+  },
+  {
+    "id": "Q17",
+    "category": "Devices, Networks and Remote Work",
+    "prompt": "What is \"shadow IT\"?",
+    "options": [
+      {
+        "id": "A",
+        "text": "IT work done outside office hours"
+      },
+      {
+        "id": "B",
+        "text": "A backup of the IT department's files"
+      },
+      {
+        "id": "C",
+        "text": "Hidden malware in company systems"
+      },
+      {
+        "id": "D",
+        "text": "Using unapproved apps or services for work"
+      }
+    ],
+    "correctOptionId": "D",
+    "explanation": "Shadow IT includes unapproved apps or services for work and bypasses security controls."
+  },
+  {
+    "id": "Q18",
+    "category": "Devices, Networks and Remote Work",
+    "prompt": "Your laptop is stolen from your car. What should you do first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Wait a few days in case it turns up"
+      },
+      {
+        "id": "B",
+        "text": "Report it to IT or security immediately"
+      },
+      {
+        "id": "C",
+        "text": "Buy a replacement quietly"
+      },
+      {
+        "id": "D",
+        "text": "Change your social media passwords only"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "Fast reporting lets IT remotely lock or wipe the device and reset credentials before data is exposed."
+  },
+  {
+    "id": "Q19",
+    "category": "Devices, Networks and Remote Work",
+    "prompt": "Which practice best protects data if a work laptop is lost or stolen?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A strong screensaver image"
+      },
+      {
+        "id": "B",
+        "text": "A sticker with your name on it"
+      },
+      {
+        "id": "C",
+        "text": "Full-disk encryption"
+      },
+      {
+        "id": "D",
+        "text": "Keeping it in a branded bag"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "Encryption makes the drive unreadable without the key."
+  },
+  {
+    "id": "Q20",
+    "category": "Devices, Networks and Remote Work",
+    "prompt": "Using personal devices for work (BYOD) is safest when:",
+    "options": [
+      {
+        "id": "A",
+        "text": "The device is registered and follows the company's security policy"
+      },
+      {
+        "id": "B",
+        "text": "The device is new"
+      },
+      {
+        "id": "C",
+        "text": "Only you have the device's password"
+      },
+      {
+        "id": "D",
+        "text": "It is used only on home Wi-Fi"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "BYOD should follow policy, including enrolment, updates, a screen lock and the ability to remove work data."
+  },
+  {
+    "id": "Q21",
+    "category": "Data Handling and Privacy",
+    "prompt": "What does the \"principle of least privilege\" mean?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Employees should have the lowest salary possible"
+      },
+      {
+        "id": "B",
+        "text": "Only senior staff should have any access"
+      },
+      {
+        "id": "C",
+        "text": "Everyone gets the same access to avoid confusion"
+      },
+      {
+        "id": "D",
+        "text": "Users get only the access they need to do their job"
+      }
+    ],
+    "correctOptionId": "D",
+    "explanation": "Limiting access reduces damage from mistakes, stolen accounts and insider threats."
+  },
+  {
+    "id": "Q22",
+    "category": "Data Handling and Privacy",
+    "prompt": "You accidentally email a spreadsheet of client details to the wrong person. What is the best action?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hope they ignore it"
+      },
+      {
+        "id": "B",
+        "text": "Report it right away so it can be handled as an incident"
+      },
+      {
+        "id": "C",
+        "text": "Quietly send a follow-up email asking them to delete it"
+      },
+      {
+        "id": "D",
+        "text": "Wait to see if anyone notices"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "Quick reporting limits harm and may be legally required. Hiding mistakes makes them far worse."
+  },
+  {
+    "id": "Q23",
+    "category": "Data Handling and Privacy",
+    "prompt": "Which of these is the safest way to dispose of a printed document containing client information?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Put it in the regular bin"
+      },
+      {
+        "id": "B",
+        "text": "Tear it in half and bin it"
+      },
+      {
+        "id": "C",
+        "text": "Use a cross-cut shredder or the secure shredding bin"
+      },
+      {
+        "id": "D",
+        "text": "Use it as scrap paper at home"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "Paper waste can be recovered and read. Secure shredding makes the information unrecoverable."
+  },
+  {
+    "id": "Q24",
+    "category": "Data Handling and Privacy",
+    "prompt": "Why is pasting confidential company data into a public AI chatbot risky?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It makes the chatbot slower"
+      },
+      {
+        "id": "B",
+        "text": "The data may be stored, reviewed or used outside the company's control"
+      },
+      {
+        "id": "C",
+        "text": "The chatbot may refuse to answer"
+      },
+      {
+        "id": "D",
+        "text": "It uses up your internet data"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "Once confidential data leaves approved systems, you lose control over where it goes."
+  },
+  {
+    "id": "Q25",
+    "category": "Data Handling and Privacy",
+    "prompt": "A \"clean desk policy\" asks you to:",
+    "options": [
+      {
+        "id": "A",
+        "text": "Wipe your desk with disinfectant daily"
+      },
+      {
+        "id": "B",
+        "text": "Keep your desk free of personal items"
+      },
+      {
+        "id": "C",
+        "text": "Clear sensitive papers and lock devices away when you are not there"
+      },
+      {
+        "id": "D",
+        "text": "Delete old emails every evening"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "It prevents passers-by, visitors and cleaners from seeing or taking sensitive information."
+  },
+  {
+    "id": "Q26",
+    "category": "Data Handling and Privacy",
+    "prompt": "Which of these is typically classed as \"confidential\" data?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The company's published opening hours"
+      },
+      {
+        "id": "B",
+        "text": "Client personal information and unreleased financial results"
+      },
+      {
+        "id": "C",
+        "text": "A public press release"
+      },
+      {
+        "id": "D",
+        "text": "The office address on the website"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "Confidential data would cause harm if disclosed. Handle it with restricted access and care when sharing."
+  },
+  {
+    "id": "Q27",
+    "category": "Incidents, Malware and Resilience",
+    "prompt": "What is ransomware?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Software that blocks adverts"
+      },
+      {
+        "id": "B",
+        "text": "A tool that recovers lost passwords"
+      },
+      {
+        "id": "C",
+        "text": "A type of firewall"
+      },
+      {
+        "id": "D",
+        "text": "Malware that encrypts files and demands payment to restore them"
+      }
+    ],
+    "correctOptionId": "D",
+    "explanation": "Ransomware often arrives through phishing emails. Offline, tested backups are the best defence."
+  },
+  {
+    "id": "Q28",
+    "category": "Incidents, Malware and Resilience",
+    "prompt": "Your computer suddenly shows a message saying all your files are locked and demands payment. What should you do first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Disconnect from the network and contact IT immediately"
+      },
+      {
+        "id": "B",
+        "text": "Pay the ransom quickly"
+      },
+      {
+        "id": "C",
+        "text": "Restart it repeatedly"
+      },
+      {
+        "id": "D",
+        "text": "Try to fix it yourself with free tools from the internet"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Disconnecting helps stop the spread to shared drives and other machines. Do not pay."
+  },
+  {
+    "id": "Q29",
+    "category": "Incidents, Malware and Resilience",
+    "prompt": "Which backup strategy is most widely recommended?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep one copy on the same computer"
+      },
+      {
+        "id": "B",
+        "text": "The 3-2-1 rule: 3 copies, on 2 different media types, with 1 stored offsite"
+      },
+      {
+        "id": "C",
+        "text": "Back up only once a year"
+      },
+      {
+        "id": "D",
+        "text": "Rely solely on the \"Recycle Bin\""
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "Multiple copies in different places survive hardware failure, theft and ransomware."
+  },
+  {
+    "id": "Q30",
+    "category": "Incidents, Malware and Resilience",
+    "prompt": "Why is it important to report a suspicious email even if you did not click anything?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It helps security warn others and block the attack"
+      },
+      {
+        "id": "B",
+        "text": "It gets you a reward"
+      },
+      {
+        "id": "C",
+        "text": "It is a legal requirement for all emails"
+      },
+      {
+        "id": "D",
+        "text": "It deletes the email from everyone's inbox automatically"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "The same email may have reached many colleagues. One report lets security remove it before someone else clicks."
+  }
+]
