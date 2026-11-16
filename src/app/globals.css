@@ -27,8 +27,7 @@ h1, h2, h3, p, label { overflow-wrap: anywhere; }
 .site-shell { isolation: isolate; }
 .site-shell:has(.welcome-animation) .welcome { background: radial-gradient(ellipse, #fffffff5 45%, #ffffffd9 75%, #ffffff00 100%); }
 .site-header { padding: 32px 0; }
-.wordmark { color: var(--blue); font-size: 34px; font-weight: 600; letter-spacing: -1.5px; }
-.wordmark span { font-size: 12px; vertical-align: super; letter-spacing: 0; margin-left: 3px; }
+.wordmark { display: block; width: min(172px, 46vw); height: auto; }
 main { min-width: 0; }
 .welcome, .quiz-panel, .results-panel { width: 100%; max-width: 960px; margin: 32px auto 0; }
 .welcome { max-width: 720px; text-align: center; }
@@ -85,7 +84,7 @@ fieldset { border: 0; min-width: 0; margin: 0; padding: 0; }
 .restart-area .small-note { margin-top: 18px; }
 @media (max-width: 640px) {
   .site-header { padding: 24px 0; }
-  .wordmark { font-size: 30px; }
+  .wordmark { width: min(150px, 48vw); }
   .welcome, .quiz-panel, .results-panel { margin-top: 24px; }
   .scenario { margin-bottom: 28px; }
   .options { gap: 18px; }

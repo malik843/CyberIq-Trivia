@@ -1,13 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { createShuffleBag, dealFromShuffleBag, initialState, remainingSeconds, scoreAnswers, transition, QUESTION_MS } from '../src/lib/quiz.ts';
+import { dealQuestionRound, initialState, loadQuestionDeck, PCG32, QuestionDeck, QUESTION_DECK_STORAGE_KEY, questionSetSignature, remainingSeconds, saveQuestionDeck, scoreAnswers, shuffle, transition, QUESTION_MS } from '../src/lib/quiz.ts';
 
 const questions = JSON.parse(readFileSync(new URL('../src/lib/questions.json', import.meta.url), 'utf8').replace(/^\uFEFF/, ''));
-const firstRandom = () => 0;
-function start(bag = createShuffleBag()) {
-  const attempt = dealFromShuffleBag(questions, bag, firstRandom);
-  return { bag: attempt.bag, state: transition(initialState, { type: 'start', name: '  Alex  ', now: 1000, questions: attempt.questions }, questions) };
+const questionIds = questions.map(question => question.id);
+function start(deck = QuestionDeck.create(questionIds, 1n)) {
+  const round = dealQuestionRound(questions, deck);
+  return { deck, state: transition(initialState, { type: 'start', name: '  Alex  ', now: 1000, questions: round }, questions) };
 }
 
 test('requires a name and trims it', () => {
@@ -29,36 +29,56 @@ test('source question bank has thirty complete questions with stable keys', () =
   }
 });
 
-test('shuffle bag deals all thirty questions once across six consecutive attempts', () => {
-  let bag = createShuffleBag();
+test('PCG is deterministic for the same seed and state', () => {
+  const one = new PCG32(12345n);
+  const two = new PCG32(12345n);
+  assert.deepEqual(Array.from({ length: 12 }, () => one.next()), Array.from({ length: 12 }, () => two.next()));
+  const restored = PCG32.fromSnapshot(one.snapshot());
+  assert.deepEqual(Array.from({ length: 12 }, () => one.next()), Array.from({ length: 12 }, () => restored.next()));
+  assert.deepEqual(shuffle(['A', 'B', 'C', 'D'], new PCG32(7n)), shuffle(['A', 'B', 'C', 'D'], new PCG32(7n)));
+});
+
+test('deck deals all thirty questions once across six consecutive attempts', () => {
+  const deck = QuestionDeck.create(questionIds, 11n);
   const dealt = [];
   for (let attempt = 0; attempt < 6; attempt += 1) {
-    const result = dealFromShuffleBag(questions, bag, firstRandom);
-    bag = result.bag;
-    assert.equal(result.questions.length, 5);
-    assert.equal(new Set(result.questions.map(question => question.id)).size, 5);
-    dealt.push(...result.questions.map(question => question.id));
+    const round = dealQuestionRound(questions, deck);
+    assert.equal(round.length, 5);
+    assert.equal(new Set(round.map(question => question.id)).size, 5);
+    dealt.push(...round.map(question => question.id));
   }
   assert.equal(new Set(dealt).size, 30);
-  assert.equal(bag.queue.length, 0);
+  assert.equal(deck.snapshot(questionSetSignature(questions)).queue.length, 0);
 });
 
 test('a new deck does not repeat either of the previous two hands', () => {
-  let bag = createShuffleBag();
+  const deck = QuestionDeck.create(questionIds, 22n);
   const hands = [];
   for (let attempt = 0; attempt < 7; attempt += 1) {
-    const result = dealFromShuffleBag(questions, bag, firstRandom);
-    bag = result.bag;
-    hands.push(result.questions.map(question => question.id));
+    hands.push(dealQuestionRound(questions, deck).map(question => question.id));
   }
   const priorTwo = new Set([...hands[4], ...hands[5]]);
   assert.equal(hands[6].some(id => priorTwo.has(id)), false);
 });
 
 test('each hand shuffles answer content without changing stable option IDs', () => {
-  const increasing = (() => { let current = 0; return () => (current++ % 31) / 31; })();
-  const attempt = dealFromShuffleBag(questions, createShuffleBag(), increasing).questions;
+  const attempt = dealQuestionRound(questions, QuestionDeck.create(questionIds, 33n));
   for (const question of attempt) assert.deepEqual([...question.options].sort((a, b) => a.id.localeCompare(b.id)).map(option => option.id), ['A', 'B', 'C', 'D']);
+});
+
+test('deck storage resumes after reload and discards malformed or outdated snapshots', () => {
+  const values = new Map();
+  const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
+  const deck = QuestionDeck.create(questionIds, 44n);
+  const first = dealQuestionRound(questions, deck).map(question => question.id);
+  saveQuestionDeck(questions, deck, storage);
+  const resumed = loadQuestionDeck(questions, storage);
+  const second = dealQuestionRound(questions, resumed).map(question => question.id);
+  assert.equal(second.some(id => first.includes(id)), false);
+  storage.setItem(QUESTION_DECK_STORAGE_KEY, '{not json');
+  assert.doesNotThrow(() => loadQuestionDeck(questions, storage));
+  storage.setItem(QUESTION_DECK_STORAGE_KEY, JSON.stringify({ ...deck.snapshot(questionSetSignature(questions)), version: 0 }));
+  assert.doesNotThrow(() => loadQuestionDeck(questions, storage));
 });
 
 for (const target of [0, 2, 5]) test(`scores ${target} correct answers and ends only after five`, () => {

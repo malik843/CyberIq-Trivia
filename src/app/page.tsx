@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useReducer, useRef, useState } from "react";
+import Image from "next/image";
 import { gsap } from "gsap";
 import { ArrowRight, Check, Clock3, RotateCcw } from "lucide-react";
 import questions from "@/lib/questions.json";
 import WelcomeAnimation from "./welcome-animation";
-import { createShuffleBag, dealFromShuffleBag, initialState, remainingSeconds, scoreAnswers, transition } from "@/lib/quiz";
+import { dealQuestionRound, initialState, loadQuestionDeck, QuestionDeck, remainingSeconds, saveQuestionDeck, scoreAnswers, transition } from "@/lib/quiz";
 
 export default function Home() {
   const [state, dispatch] = useReducer((s: typeof initialState, a: Parameters<typeof transition>[1]) => transition(s, a), initialState);
@@ -18,7 +19,7 @@ export default function Home() {
   const startButtonRef = useRef<HTMLButtonElement>(null);
   const launchArrowRef = useRef<SVGSVGElement>(null);
   const launchTweenRef = useRef<gsap.core.Tween | null>(null);
-  const shuffleBagRef = useRef(createShuffleBag());
+  const questionDeckRef = useRef<QuestionDeck | null>(null);
   const question = state.questions[state.index];
   const score = scoreAnswers(state.answers, state.questions);
 
@@ -75,9 +76,11 @@ export default function Home() {
     const beginAttempt = () => {
       launchTweenRef.current = null;
       setIsStarting(false);
-      const attempt = dealFromShuffleBag(questions, shuffleBagRef.current);
-      shuffleBagRef.current = attempt.bag;
-      dispatch({ type: "start", name, now: Date.now(), questions: attempt.questions });
+      const deck = questionDeckRef.current ?? loadQuestionDeck(questions);
+      questionDeckRef.current = deck;
+      const round = dealQuestionRound(questions, deck);
+      saveQuestionDeck(questions, deck);
+      dispatch({ type: "start", name, now: Date.now(), questions: round });
     };
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !launchArrowRef.current) {
@@ -101,7 +104,7 @@ export default function Home() {
     <div className="site-shell">
       {state.stage === "welcome" && <WelcomeAnimation />}
       <header className="site-header">
-        <span className="wordmark" aria-label="Identiko">identiko<span>®</span></span>
+        <Image className="wordmark" src="/identiko.svg" alt="Identiko" width={473} height={150} priority />
       </header>
       <main>
         {state.stage === "welcome" && (

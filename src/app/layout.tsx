@@ -14,8 +14,8 @@ const playful = Lilita_One({
 });
 
 export const metadata: Metadata = {
-  title: "Identiko Cyber IQ",
-  description: "Five everyday scenarios. Test your cyber instincts with Identiko Cyber IQ.",
+  title: "Identiko IQ Test",
+  description: "Test your cyber instincts with Identiko and learn how Identiko protect your identity .",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
