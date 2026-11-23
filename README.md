@@ -1,6 +1,6 @@
 ﻿# Identiko Cyber IQ
 
-Small local team demo built with Next.js, TypeScript and Tailwind CSS.
+ Trivia demo built with Next.js, TypeScript and Tailwind CSS.
 
 ## Run
 
