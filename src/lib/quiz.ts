@@ -1,4 +1,5 @@
-export const QUESTION_MS = 120_000;
+export const QUESTION_SECONDS = 30;
+export const QUESTION_MS = QUESTION_SECONDS * 1000;
 export const QUESTIONS_PER_ROUND = 5;
 export const QUESTION_COOLDOWN = 10;
 const DECK_VERSION = 1;

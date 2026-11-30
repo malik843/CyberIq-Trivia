@@ -13,7 +13,7 @@ function start(deck = QuestionDeck.create(questionIds, 1n)) {
 test('requires a name and trims it', () => {
   assert.equal(transition(initialState, { type: 'start', name: '  ', now: 0, questions: [] }, questions), initialState);
   assert.equal(start().state.name, 'Alex');
-  assert.equal(start().state.deadline, 121000);
+  assert.equal(start().state.deadline, 31000);
 });
 
 test('source question bank has thirty complete questions with stable keys', () => {
@@ -105,10 +105,10 @@ test('manual submission requires selection and selection can change', () => {
 test('timeout uses latest selection and ignores duplicate submissions', () => {
   let { state } = start(); const id = state.questions[0].id;
   state = transition(state, { type: 'select', questionId: id, optionId: 'C', now: 2000 }, questions);
-  state = transition(state, { type: 'submit', questionId: id, now: 121000 }, questions);
+  state = transition(state, { type: 'submit', questionId: id, now: 31000 }, questions);
   assert.deepEqual(state.answers, [{ questionId: id, optionId: 'C', timedOut: true }]);
-  assert.equal(state.deadline, 241000);
-  assert.equal(transition(state, { type: 'submit', questionId: id, now: 121001 }, questions), state);
+  assert.equal(state.deadline, 61000);
+  assert.equal(transition(state, { type: 'submit', questionId: id, now: 31001 }, questions), state);
 });
 
 test('background expiry records unanswered and grants next question full time', () => {
@@ -118,7 +118,7 @@ test('background expiry records unanswered and grants next question full time', 
   assert.equal(scoreAnswers(state.answers, state.questions), 0);
   assert.equal(state.deadline, now + QUESTION_MS);
   assert.equal(state.index, 1);
-  assert.equal(remainingSeconds(state.deadline, now), 120);
+  assert.equal(remainingSeconds(state.deadline, now), 30);
 });
 
 test('reset removes all session data', () => {

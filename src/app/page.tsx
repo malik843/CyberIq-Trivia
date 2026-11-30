@@ -6,13 +6,13 @@ import { gsap } from "gsap";
 import { ArrowRight, Check, Clock3, RotateCcw } from "lucide-react";
 import questions from "@/lib/questions.json";
 import WelcomeAnimation from "./welcome-animation";
-import { dealQuestionRound, initialState, loadQuestionDeck, QuestionDeck, remainingSeconds, saveQuestionDeck, scoreAnswers, transition } from "@/lib/quiz";
+import { dealQuestionRound, initialState, loadQuestionDeck, QUESTION_SECONDS, QuestionDeck, remainingSeconds, saveQuestionDeck, scoreAnswers, transition } from "@/lib/quiz";
 
 export default function Home() {
   const [state, dispatch] = useReducer((s: typeof initialState, a: Parameters<typeof transition>[1]) => transition(s, a), initialState);
   const [name, setName] = useState("");
   const [error, setError] = useState("");
-  const [seconds, setSeconds] = useState(120);
+  const [seconds, setSeconds] = useState(QUESTION_SECONDS);
   const [isStarting, setIsStarting] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -59,7 +59,7 @@ export default function Home() {
   }, [state.stage, state.deadline, question]);
 
   function restart() {
-    setName(""); setError(""); setSeconds(120); setIsStarting(false);
+    setName(""); setError(""); setSeconds(QUESTION_SECONDS); setIsStarting(false);
     dispatch({ type: "reset" });
   }
 
@@ -112,7 +112,7 @@ export default function Home() {
             <p className="game-name">Identiko Intigrated Solutions</p>
             <h1 className="playful-heading">Ready to play?</h1>
             <p className="welcome-intro">Five everyday situations. A few sneaky details.<br />What would you choose?</p>
-            <p className="game-rules">5 questions per round · 2 minutes each</p>
+            <p className="game-rules">5 questions per round · 30 seconds each</p>
             <form className="name-form" onSubmit={e => { e.preventDefault(); startChallenge(); }}>
               <label className="sr-only" htmlFor="name">Your name</label>
               <input id="name" className="!border-0" ref={nameRef} value={name} onChange={e => { setName(e.target.value); setError(""); }} placeholder="What should we call you?" autoComplete="off" maxLength={80} required aria-invalid={!!error} aria-describedby={error ? "name-error" : "privacy-note"} />
@@ -129,7 +129,7 @@ export default function Home() {
           <section className="quiz-panel" aria-label="Quiz">
             <div className="quiz-top">
               <span className="progress-label" aria-label={`Question ${state.index + 1} of ${state.questions.length}`}>{state.index + 1} of {state.questions.length}</span>
-              <span className={`timer ${seconds <= 20 ? "urgent" : ""}`} role="timer" aria-label={`${Math.floor(seconds / 60)} minutes ${seconds % 60} seconds remaining`}><Clock3 size={20} />{String(Math.floor(seconds / 60)).padStart(2, "0")}:{String(seconds % 60).padStart(2, "0")}</span>
+              <span className={`timer ${seconds <= 10 ? "urgent" : ""}`} role="timer" aria-label={`${Math.floor(seconds / 60)} minutes ${seconds % 60} seconds remaining`}><Clock3 size={20} />{String(Math.floor(seconds / 60)).padStart(2, "0")}:{String(seconds % 60).padStart(2, "0")}</span>
             </div>
             <h1 ref={headingRef} tabIndex={-1} className="scenario">{question.prompt}</h1>
             <form onSubmit={e => { e.preventDefault(); dispatch({ type: "submit", questionId: question.id, now: Date.now() }); }}>

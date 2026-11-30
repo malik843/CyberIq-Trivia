@@ -1,4 +1,4 @@
-﻿import { test, expect } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 
 test('keyboard entry, five answers, results and clean restart', async ({ page }) => {
   await page.goto('/');
@@ -49,14 +49,14 @@ test('deadline auto-submits selections and unanswered questions', async ({ page 
   await page.getByLabel('Your name').fill('Timer');
   await page.getByRole('button', {name:'Let’s play'}).click();
   await page.locator('label.option').filter({has: page.locator('input[value="C"]')}).click();
-  await page.clock.fastForward(120000);
+  await page.clock.fastForward(30000);
   await expect(page.getByText('2 of 5', {exact:false})).toBeVisible();
-  await expect(page.getByRole('timer')).toHaveText('02:00');
-  await page.clock.fastForward(120000);
+  await expect(page.getByRole('timer')).toHaveText('00:30');
+  await page.clock.fastForward(30000);
   await expect(page.getByText('3 of 5', {exact:false})).toBeVisible();
-  await page.clock.fastForward(120000);
-  await page.clock.fastForward(120000);
-  await page.clock.fastForward(120000);
+  await page.clock.fastForward(30000);
+  await page.clock.fastForward(30000);
+  await page.clock.fastForward(30000);
   await expect(page.getByText(/% accuracy/)).toBeVisible();
   await expect(page.getByText('Unanswered · Time expired', {exact:true})).toHaveCount(4);
 });
