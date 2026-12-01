@@ -1,3 +1,4 @@
+export const QUESTION_BANK_VERSION = 1;
 export const QUESTION_SECONDS = 30;
 export const QUESTION_MS = QUESTION_SECONDS * 1000;
 export const QUESTIONS_PER_ROUND = 5;
@@ -6,8 +7,30 @@ const DECK_VERSION = 1;
 
 export type Question = { id: string; category: string; prompt: string; options: { id: string; text: string }[]; correctOptionId: string; explanation: string };
 export type Answer = { questionId: string; optionId: string | null; timedOut: boolean };
-export type QuizState = { stage: 'welcome' | 'question' | 'results'; name: string; index: number; selected: string | null; deadline: number; answers: Answer[]; questions: Question[] };
-export const initialState: QuizState = { stage: 'welcome', name: '', index: 0, selected: null, deadline: 0, answers: [], questions: [] };
+export type QuizState = {
+  stage: 'welcome' | 'question' | 'results';
+  name: string;
+  index: number;
+  selected: string | null;
+  questionStartedAt: number;
+  deadline: number;
+  finishedAt: number;
+  durationsMs: number[];
+  answers: Answer[];
+  questions: Question[];
+};
+export const initialState: QuizState = {
+  stage: 'welcome',
+  name: '',
+  index: 0,
+  selected: null,
+  questionStartedAt: 0,
+  deadline: 0,
+  finishedAt: 0,
+  durationsMs: [],
+  answers: [],
+  questions: [],
+};
 
 type PcgSnapshot = { state: string; increment: string };
 export type DeckSnapshot = { version: number; questionSetSignature: string; queue: string[]; recentIds: string[]; rng: PcgSnapshot };
@@ -187,14 +210,27 @@ export function remainingSeconds(deadline: number, now: number) { return Math.ma
 export function scoreAnswers(answers: Answer[], questions: Question[]) { return answers.filter(answer => questions.find(question => question.id === answer.questionId)?.correctOptionId === answer.optionId).length; }
 export function transition(state: QuizState, action: Action): QuizState {
   if (action.type === 'reset') return initialState;
-  if (action.type === 'start') return state.stage === 'welcome' && action.name.trim() ? { ...initialState, stage: 'question', name: action.name.trim(), questions: action.questions, deadline: action.now + QUESTION_MS } : state;
+  if (action.type === 'start') {
+    return state.stage === 'welcome' && action.name.trim()
+      ? {
+          ...initialState,
+          stage: 'question',
+          name: action.name.trim(),
+          questions: action.questions,
+          questionStartedAt: action.now,
+          deadline: action.now + QUESTION_MS,
+        }
+      : state;
+  }
   const questions = state.questions;
   if (state.stage !== 'question' || questions[state.index].id !== action.questionId) return state;
   const expired = action.now >= state.deadline;
   if (action.type === 'select') return !expired && questions[state.index].options.some(option => option.id === action.optionId) ? { ...state, selected: action.optionId } : state;
   if (!state.selected && !expired) return state;
+  const elapsedMs = Math.max(0, Math.min(QUESTION_MS, Math.round(action.now - state.questionStartedAt)));
+  const durationsMs = [...state.durationsMs, elapsedMs];
   const answers = [...state.answers, { questionId: action.questionId, optionId: state.selected, timedOut: expired }];
   return answers.length === questions.length
-    ? { ...state, stage: 'results', selected: null, deadline: 0, answers }
-    : { ...state, index: state.index + 1, selected: null, deadline: action.now + QUESTION_MS, answers };
+    ? { ...state, stage: 'results', selected: null, questionStartedAt: 0, deadline: 0, finishedAt: action.now, durationsMs, answers }
+    : { ...state, index: state.index + 1, selected: null, questionStartedAt: action.now, deadline: action.now + QUESTION_MS, durationsMs, answers };
 }

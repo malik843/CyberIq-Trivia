@@ -2,26 +2,72 @@
 
 import { useEffect, useReducer, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { gsap } from "gsap";
-import { ArrowRight, Check, Clock3, RotateCcw } from "lucide-react";
+import { ArrowRight, Check, Clock3, ExternalLink, RotateCcw } from "lucide-react";
 import questions from "@/lib/questions.json";
 import WelcomeAnimation from "./welcome-animation";
-import { dealQuestionRound, initialState, loadQuestionDeck, QUESTION_SECONDS, QuestionDeck, remainingSeconds, saveQuestionDeck, scoreAnswers, transition } from "@/lib/quiz";
+import QrCode from "@/components/qr-code";
+import {
+  dealQuestionRound,
+  initialState,
+  loadQuestionDeck,
+  QUESTION_BANK_VERSION,
+  QUESTION_SECONDS,
+  QuestionDeck,
+  remainingSeconds,
+  saveQuestionDeck,
+  scoreAnswers,
+  transition,
+} from "@/lib/quiz";
+import {
+  buildSharePath,
+  buildShareUrl,
+  createSessionRecord,
+  flushSyncQueue,
+  requestPersistentStorage,
+  saveSessionRecord,
+  type SessionRecord,
+} from "@/lib/sessions";
 
 export default function Home() {
-  const [state, dispatch] = useReducer((s: typeof initialState, a: Parameters<typeof transition>[1]) => transition(s, a), initialState);
+  const [state, dispatch] = useReducer(
+    (s: typeof initialState, a: Parameters<typeof transition>[1]) => transition(s, a),
+    initialState,
+  );
   const [name, setName] = useState("");
   const [error, setError] = useState("");
   const [seconds, setSeconds] = useState(QUESTION_SECONDS);
   const [isStarting, setIsStarting] = useState(false);
+  const [sessionRecord, setSessionRecord] = useState<SessionRecord | null>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const startButtonRef = useRef<HTMLButtonElement>(null);
   const launchArrowRef = useRef<SVGSVGElement>(null);
   const launchTweenRef = useRef<gsap.core.Tween | null>(null);
   const questionDeckRef = useRef<QuestionDeck | null>(null);
+  const savedFinishedAtRef = useRef<number>(0);
   const question = state.questions[state.index];
   const score = scoreAnswers(state.answers, state.questions);
+
+  useEffect(() => {
+    void requestPersistentStorage();
+    void flushSyncQueue();
+
+    const retrySync = () => {
+      void flushSyncQueue();
+    };
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") void flushSyncQueue();
+    };
+
+    window.addEventListener("online", retrySync);
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => {
+      window.removeEventListener("online", retrySync);
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
+  }, []);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -58,8 +104,40 @@ export default function Home() {
     };
   }, [state.stage, state.deadline, question]);
 
+  useEffect(() => {
+    if (state.stage !== "results" || !state.finishedAt) return;
+    if (savedFinishedAtRef.current === state.finishedAt) return;
+    savedFinishedAtRef.current = state.finishedAt;
+
+    const record = createSessionRecord({
+      finishedAt: state.finishedAt,
+      version: QUESTION_BANK_VERSION,
+      dealtQuestions: state.questions,
+      answers: state.answers,
+      durationsMs: state.durationsMs,
+      questionBank: questions,
+      name: state.name,
+    });
+    saveSessionRecord(record);
+    setSessionRecord(record);
+    void requestPersistentStorage();
+    void flushSyncQueue();
+  }, [state.stage, state.finishedAt, state.questions, state.answers, state.durationsMs, state.name]);
+
+  const sharePath = sessionRecord ? buildSharePath(sessionRecord) : "";
+  const shareUrl = sessionRecord
+    ? typeof window !== "undefined"
+      ? buildShareUrl(sessionRecord, window.location.origin)
+      : sharePath
+    : "";
+
   function restart() {
-    setName(""); setError(""); setSeconds(QUESTION_SECONDS); setIsStarting(false);
+    setName("");
+    setError("");
+    setSeconds(QUESTION_SECONDS);
+    setIsStarting(false);
+    setSessionRecord(null);
+    savedFinishedAtRef.current = 0;
     dispatch({ type: "reset" });
   }
 
@@ -76,6 +154,8 @@ export default function Home() {
     const beginAttempt = () => {
       launchTweenRef.current = null;
       setIsStarting(false);
+      setSessionRecord(null);
+      savedFinishedAtRef.current = 0;
       const deck = questionDeckRef.current ?? loadQuestionDeck(questions);
       questionDeckRef.current = deck;
       const round = dealQuestionRound(questions, deck);
@@ -122,7 +202,7 @@ export default function Home() {
               </button>
             </form>
             <p className="instructions">When time runs out, your selected answer is locked in automatically. No selection counts as unanswered.</p>
-            <p id="privacy-note" className="small-note">Just for this round. Your name isn’t saved.</p>
+            <p id="privacy-note" className="small-note">Saved with your score with QR link.</p>
           </section>
         )}
         {state.stage === "question" && (
@@ -150,11 +230,29 @@ export default function Home() {
         {state.stage === "results" && (
           <section className="results-panel">
             <div className="result-hero">
-              <h1 ref={headingRef} tabIndex={-1} className="playful-heading">Nice playing, <span>{state.name}!</span></h1>
-              <p>Little details make a big difference.</p>
+              <div className="result-copy">
+                <h1 ref={headingRef} tabIndex={-1} className="playful-heading">Nice playing, <span>{state.name}!</span></h1>
+                <p className="result-tagline">Little details make a big difference.</p>
+                <p className="small-note">Your score for these {state.questions.length} questions — there’s always more to discover.</p>
+              </div>
               <div className="score-block"><strong>{score}<span> / {state.questions.length}</span></strong><p>{Math.round((score / state.questions.length) * 100)}% accuracy</p></div>
-              <p className="small-note">Your score for these {state.questions.length} questions — there’s always more to discover.</p>
             </div>
+            {sessionRecord && (
+              <aside className="result-share" aria-label="Take your results with you">
+                <QrCode
+                  value={shareUrl}
+                  label={`QR code for booth session ${sessionRecord.id}`}
+                  className="result-qr"
+                />
+                <div className="result-share-copy">
+                  <p className="share-title">Scan for your results</p>
+                  <p className="share-code">Code: <strong>{sessionRecord.id}</strong></p>
+                  <Link href={sharePath} className="share-link">
+                    Open phone summary <ExternalLink size={14} className="inline-icon" />
+                  </Link>
+                </div>
+              </aside>
+            )}
             <h2 className="review-heading">Let’s take another look</h2>
             <div className="review-list">{state.questions.map((q, index) => {
               const answer = state.answers[index];
