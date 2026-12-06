@@ -191,7 +191,7 @@ export default function Home() {
           <section className="welcome">
             <p className="game-name">Identiko Intigrated Solutions</p>
             <h1 className="playful-heading">Ready to play?</h1>
-            <p className="welcome-intro">Five everyday situations. A few sneaky details.<br />What would you choose?</p>
+            <p className="welcome-intro">Five everchanging situations. A few sneaky details.<br />What would you choose?</p>
             <p className="game-rules">5 questions per round · 30 seconds each</p>
             <form className="name-form" onSubmit={e => { e.preventDefault(); startChallenge(); }}>
               <label className="sr-only" htmlFor="name">Your name</label>
